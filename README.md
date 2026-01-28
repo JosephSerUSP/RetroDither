@@ -13,21 +13,22 @@ Retro Pixel Lab is a browser-based image processing tool designed to apply retro
     -   **Procedural Math**: Use mathematical models (RGB Split, Bitcrush, Luma/Chroma) for dynamic color reduction.
     -   **Redmean Color Matching**: Toggle between Euclidean and Redmean color distance algorithms for better human perception matching.
 -   **Dithering Engine**:
-    -   **Algorithms**: Includes Ordered (Bayer), Floyd-Steinberg, Atkinson, Jarvis Judice & Ninke, Sierra Lite, and Stucki.
+    -   **Algorithms**: Includes Ordered (Bayer), Floyd-Steinberg, Atkinson, Jarvis Judice & Ninke, Sierra Lite, Stucki, Burkes, and Noise (White).
     -   **Mixing**: Blend two different dithering algorithms together.
     -   **Control**: Adjust dither amount and mix ratio.
 -   **Viewport**:
-    -   Zoom and Pan support.
+    -   Zoom (with +/- buttons) and Pan support.
     -   CRT-style scanline overlay.
     -   "Hold to Compare" feature to quickly view the original image.
 -   **Export Options**: Save images at 1x, 2x, 4x, or 8x scale.
 
 ## Setup
 
-Retro Pixel Lab is a single-file application. No build process, server, or installation is required.
+Retro Pixel Lab uses ES6 Modules. To run it locally:
 
-1.  Download the `index.html` file.
-2.  Open `index.html` in any modern web browser (Chrome, Firefox, Edge, Safari).
+1.  Open the directory in a terminal.
+2.  Start a local server (e.g., `python3 -m http.server`).
+3.  Open `http://localhost:8000` in your browser.
 
 ## Usage
 
