@@ -308,6 +308,22 @@
             pointer-events: none;
         }
 
+        /* Scanlines Overlay */
+        .scanlines {
+            background: linear-gradient(
+                to bottom,
+                rgba(255,255,255,0),
+                rgba(255,255,255,0) 50%,
+                rgba(0,0,0,0.2) 50%,
+                rgba(0,0,0,0.2)
+            );
+            background-size: 100% 4px;
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 50;
+        }
+
         /* Responsive */
         @media (max-width: 800px) {
             .app-body { flex-direction: column-reverse; }
@@ -355,6 +371,7 @@
                 <div class="dropdown-item scale-opt" data-scale="8"><span>8x</span> <span id="check-scale-8"></span></div>
                 <div class="dropdown-separator"></div>
                 <div class="dropdown-item" id="menuZoomSnap"><span>Snap Zoom (100%)</span> <span id="check-zoom-snap">✓</span></div>
+                <div class="dropdown-item" id="menuScanlines"><span>Show Scanlines</span> <span id="check-scanlines"></span></div>
             </div>
         </div>
         <input type="file" id="fileInput" accept="image/*" class="hidden">
@@ -373,7 +390,7 @@
                 <div class="flex flex-col gap-1 mt-1">
                     <div class="flex justify-between items-end px-1">
                          <div class="flex items-center gap-1">
-                             <input type="number" id="valRes" class="w31-num w-16" value="160">
+                             <input type="number" id="valRes" class="w31-num w-16" value="160" aria-label="Horizontal Resolution Value">
                              <span class="text-sm">px</span>
                          </div>
                          <label class="flex items-center text-sm cursor-pointer select-none">
@@ -381,7 +398,7 @@
                             <span>SNAP 32px</span>
                         </label>
                     </div>
-                    <input type="range" id="inpRes" min="32" max="640" step="32" value="160" class="w-full">
+                    <input type="range" id="inpRes" min="32" max="640" step="32" value="160" class="w-full" aria-label="Horizontal Resolution Slider">
                 </div>
             </div>
 
@@ -390,18 +407,18 @@
                 <span class="group-label">COLOR ADJUST</span>
                 <div class="flex items-center gap-2 mb-1 mt-1">
                     <label class="w-8 text-sm">CON</label>
-                    <input type="range" id="inpContrast" min="-100" max="100" value="0">
-                    <input type="number" id="valContrast" class="w31-num" value="0">
+                    <input type="range" id="inpContrast" min="-100" max="100" value="0" aria-label="Contrast Slider">
+                    <input type="number" id="valContrast" class="w31-num" value="0" aria-label="Contrast Value">
                 </div>
                 <div class="flex items-center gap-2 mb-1">
                     <label class="w-8 text-sm">BRI</label>
-                    <input type="range" id="inpBrightness" min="-100" max="100" value="0">
-                    <input type="number" id="valBrightness" class="w31-num" value="0">
+                    <input type="range" id="inpBrightness" min="-100" max="100" value="0" aria-label="Brightness Slider">
+                    <input type="number" id="valBrightness" class="w31-num" value="0" aria-label="Brightness Value">
                 </div>
                 <div class="flex items-center gap-2 mb-1">
                     <label class="w-8 text-sm">SAT</label>
-                    <input type="range" id="inpSat" min="0" max="200" value="100">
-                    <input type="number" id="valSat" class="w31-num" value="100">
+                    <input type="range" id="inpSat" min="0" max="200" value="100" aria-label="Saturation Slider">
+                    <input type="number" id="valSat" class="w31-num" value="100" aria-label="Saturation Value">
                 </div>
             </div>
 
@@ -456,22 +473,22 @@
                     <div class="mb-1 hidden" id="wrapAxis1">
                         <label class="text-sm block" id="lblAxis1">Axis 1</label>
                         <div class="flex items-center gap-2">
-                            <input type="range" id="inpAxis1" min="0" max="100" value="30">
-                            <input type="number" id="numAxis1" value="8" class="w31-num">
+                            <input type="range" id="inpAxis1" min="0" max="100" value="30" aria-label="Axis 1 Slider">
+                            <input type="number" id="numAxis1" value="8" class="w31-num" aria-label="Axis 1 Value">
                         </div>
                     </div>
                     <div class="mb-1 hidden" id="wrapAxis2">
                         <label class="text-sm block" id="lblAxis2">Axis 2</label>
                         <div class="flex items-center gap-2">
-                            <input type="range" id="inpAxis2" min="0" max="100" value="50">
-                            <input type="number" id="numAxis2" value="50" class="w31-num">
+                            <input type="range" id="inpAxis2" min="0" max="100" value="50" aria-label="Axis 2 Slider">
+                            <input type="number" id="numAxis2" value="50" class="w31-num" aria-label="Axis 2 Value">
                         </div>
                     </div>
                     <div class="mb-3 hidden" id="wrapAxis3">
                         <label class="text-sm block" id="lblAxis3">Axis 3</label>
                         <div class="flex items-center gap-2">
-                            <input type="range" id="inpAxis3" min="0" max="100" value="30">
-                            <input type="number" id="numAxis3" value="8" class="w31-num">
+                            <input type="range" id="inpAxis3" min="0" max="100" value="30" aria-label="Axis 3 Slider">
+                            <input type="number" id="numAxis3" value="8" class="w31-num" aria-label="Axis 3 Value">
                         </div>
                     </div>
                 </div>
@@ -481,7 +498,7 @@
                 <div class="p-2 border border-gray-400 bg-gray-100 mb-2 box-shadow-inner">
                     <div class="mb-1">
                         <label class="text-xs">Algo A</label>
-                        <select id="selDither" class="text-sm h-7 w-full border border-gray-500">
+                        <select id="selDither" class="text-sm h-7 w-full border border-gray-500" aria-label="Dithering Algorithm A">
                             <option value="bayer4">Ordered 4x4</option>
                             <option value="bayer2">Ordered 2x2</option>
                             <option value="bayer8" selected>Ordered 8x8</option>
@@ -491,12 +508,14 @@
                             <option value="jjn">Jarvis, Judice & Ninke</option>
                             <option value="sierra">Sierra Lite</option>
                             <option value="stucki">Stucki</option>
+                            <option value="burkes">Burkes</option>
+                            <option value="noise">White Noise</option>
                             <option value="none">None</option>
                         </select>
                     </div>
                     <div class="mb-1">
                         <label class="text-xs">Algo B</label>
-                        <select id="selDither2" class="text-sm h-7 w-full border border-gray-500">
+                        <select id="selDither2" class="text-sm h-7 w-full border border-gray-500" aria-label="Dithering Algorithm B">
                             <option value="none">None</option>
                             <option value="bayer4">Ordered 4x4</option>
                             <option value="bayer2">Ordered 2x2</option>
@@ -507,20 +526,22 @@
                             <option value="jjn" selected>Jarvis, Judice & Ninke</option>
                             <option value="sierra">Sierra Lite</option>
                             <option value="stucki">Stucki</option>
+                            <option value="burkes">Burkes</option>
+                            <option value="noise">White Noise</option>
                         </select>
                     </div>
                     
                     <div class="flex items-center gap-2 mt-2">
                         <label class="text-xs w-8">MIX</label>
-                        <input type="range" id="inpDitherMix" min="0" max="100" value="50">
-                        <input type="number" id="valDitherMix" class="w31-num" value="50">
+                        <input type="range" id="inpDitherMix" min="0" max="100" value="50" aria-label="Dither Mix Slider">
+                        <input type="number" id="valDitherMix" class="w31-num" value="50" aria-label="Dither Mix Value">
                     </div>
                 </div>
 
                 <div class="flex items-center gap-2">
                     <label class="w-12 text-sm">AMT</label>
-                    <input type="range" id="inpDitherAmt" min="0" max="100" value="50">
-                    <input type="number" id="valDitherAmt" class="w31-num" value="50">
+                    <input type="range" id="inpDitherAmt" min="0" max="100" value="50" aria-label="Dither Amount Slider">
+                    <input type="number" id="valDitherAmt" class="w31-num" value="50" aria-label="Dither Amount Value">
                 </div>
             </div>
             
@@ -533,6 +554,7 @@
             <div id="canvasWrapper">
                 <canvas id="mainCanvas"></canvas>
             </div>
+            <div id="scanlineOverlay" class="scanlines hidden"></div>
             <div id="dragOverlay" class="overlay-msg hidden"><span>DROP IMAGE HERE</span></div>
             <div id="loadingOverlay" class="overlay-msg hidden">
                 <span class="animate-pulse">PROCESSING...</span>
@@ -545,8 +567,12 @@
     <!-- Footer -->
     <div class="status-bar bevel-up flex justify-between px-2 py-1 bg-gray-300 border-t-2 border-white">
         <span id="statusMsg">READY.</span>
-        <div>
-            <span id="statusZoom" class="mr-4">100%</span>
+        <div class="flex items-center gap-4">
+            <div class="flex items-center gap-1 bg-gray-200 px-1 border border-gray-400">
+                <button id="btnZoomOut" class="px-1 font-bold hover:bg-white" aria-label="Zoom Out">-</button>
+                <span id="statusZoom" class="w-10 text-center text-sm">100%</span>
+                <button id="btnZoomIn" class="px-1 font-bold hover:bg-white" aria-label="Zoom In">+</button>
+            </div>
             <span id="statusRes">0 x 0</span>
         </div>
     </div>
@@ -809,6 +835,13 @@ const DitherStrategies = {
         d(data, idx, w, h, 1,0, 8*f, er, eg, eb); d(data, idx, w, h, 2,0, 4*f, er, eg, eb);
         d(data, idx, w, h, -2,1, 2*f, er, eg, eb); d(data, idx, w, h, -1,1, 4*f, er, eg, eb); d(data, idx, w, h, 0,1, 8*f, er, eg, eb); d(data, idx, w, h, 1,1, 4*f, er, eg, eb); d(data, idx, w, h, 2,1, 2*f, er, eg, eb);
         d(data, idx, w, h, -2,2, 1*f, er, eg, eb); d(data, idx, w, h, -1,2, 2*f, er, eg, eb); d(data, idx, w, h, 0,2, 4*f, er, eg, eb); d(data, idx, w, h, 1,2, 2*f, er, eg, eb); d(data, idx, w, h, 2,2, 1*f, er, eg, eb);
+    },
+    'burkes': (data, idx, w, h, er, eg, eb) => {
+        const d = DitherStrategies._distribute;
+        const f = 1/32;
+        d(data, idx, w, h, 1, 0, 8*f, er, eg, eb); d(data, idx, w, h, 2, 0, 4*f, er, eg, eb);
+        d(data, idx, w, h, -2, 1, 2*f, er, eg, eb); d(data, idx, w, h, -1, 1, 4*f, er, eg, eb);
+        d(data, idx, w, h, 0, 1, 8*f, er, eg, eb); d(data, idx, w, h, 1, 1, 4*f, er, eg, eb); d(data, idx, w, h, 2, 1, 2*f, er, eg, eb);
     }
 };
 
@@ -922,6 +955,8 @@ class ImageProcessor {
         const strategy2 = DitherStrategies[ditherType2] || DitherStrategies['none'];
         const isBayer1 = ditherType1.startsWith('bayer');
         const isBayer2 = ditherType2.startsWith('bayer');
+        const isNoise1 = ditherType1 === 'noise';
+        const isNoise2 = ditherType2 === 'noise';
 
         const processChunk = function* () {
             for (let y = 0; y < h; y++) {
@@ -929,15 +964,28 @@ class ImageProcessor {
                     const idx = (y * w + x) * 4;
                     let r = data[idx], g = data[idx+1], b = data[idx+2];
                     let offset = 0;
-                    if (isBayer1 || isBayer2) {
-                        const m = (ditherType1 === 'bayer8' || ditherType2 === 'bayer8') ? CONSTANTS.BAYER8 : CONSTANTS.BAYER4;
-                        const dim = m.length;
-                        const th = m[y%dim][x%dim];
-                        const bayVal = ((th / (dim*dim)) - 0.5) * 64;
-                        if(isBayer1 && !isBayer2) offset = bayVal * (1-mix);
-                        else if(!isBayer1 && isBayer2) offset = bayVal * mix;
-                        else offset = bayVal; 
+
+                    if (isBayer1 || isBayer2 || isNoise1 || isNoise2) {
+                        let off1 = 0, off2 = 0;
+                        if (isBayer1) {
+                            const m = (ditherType1 === 'bayer8') ? CONSTANTS.BAYER8 : CONSTANTS.BAYER4;
+                            const dim = m.length;
+                            off1 = ((m[y%dim][x%dim] / (dim*dim)) - 0.5) * 64;
+                        } else if (isNoise1) {
+                            off1 = (Math.random() - 0.5) * 64;
+                        }
+
+                        if (isBayer2) {
+                            const m = (ditherType2 === 'bayer8') ? CONSTANTS.BAYER8 : CONSTANTS.BAYER4;
+                            const dim = m.length;
+                            off2 = ((m[y%dim][x%dim] / (dim*dim)) - 0.5) * 64;
+                        } else if (isNoise2) {
+                            off2 = (Math.random() - 0.5) * 64;
+                        }
+
+                        offset = off1 * (1-mix) + off2 * mix;
                     }
+
                     const dOffset = offset * dAmt;
                     let dR = r + dOffset, dG = g + dOffset, dB = b + dOffset;
                     let finalColor;
@@ -1008,7 +1056,10 @@ class UIManager {
             statusMsg: document.getElementById('statusMsg'),
             statusRes: document.getElementById('statusRes'),
             statusZoom: document.getElementById('statusZoom'),
+            btnZoomOut: document.getElementById('btnZoomOut'),
+            btnZoomIn: document.getElementById('btnZoomIn'),
             loadingOverlay: document.getElementById('loadingOverlay'),
+            scanlineOverlay: document.getElementById('scanlineOverlay'),
             canvasWrapper: document.getElementById('canvasWrapper'),
             viewport: document.getElementById('viewport'),
             dragOverlay: document.getElementById('dragOverlay'),
@@ -1040,6 +1091,8 @@ class UIManager {
             menuSave: document.getElementById('menuSave'),
             menuZoomSnap: document.getElementById('menuZoomSnap'),
             checkZoomSnap: document.getElementById('check-zoom-snap'),
+            menuScanlines: document.getElementById('menuScanlines'),
+            checkScanlines: document.getElementById('check-scanlines'),
             inpContrast: document.getElementById('inpContrast'),
             valContrast: document.getElementById('valContrast'),
             inpBrightness: document.getElementById('inpBrightness'),
@@ -1092,6 +1145,7 @@ class App {
             exportScale: 1,        
             zoom: 1, panX: 0, panY: 0,
             zoomSnap: true,
+            showScanlines: false,
             axis1: 8, axis2: 50, axis3: 8,
             useRedmean: true
         };
@@ -1275,6 +1329,15 @@ class App {
                 if(elCheck) elCheck.innerText = (parseInt(el.dataset.scale) === s.exportScale) ? '✓' : '';
             });
             if(els.checkZoomSnap) els.checkZoomSnap.innerText = s.zoomSnap ? '✓' : '';
+
+            if(s.showScanlines) {
+                els.scanlineOverlay.classList.remove('hidden');
+                if(els.checkScanlines) els.checkScanlines.innerText = '✓';
+            } else {
+                els.scanlineOverlay.classList.add('hidden');
+                if(els.checkScanlines) els.checkScanlines.innerText = '';
+            }
+
             this.updateZoomStatus();
             this.updateTransform();
         } catch (e) {
@@ -1379,6 +1442,10 @@ class App {
             if ((e.ctrlKey || e.metaKey) && e.key === 'y') { e.preventDefault(); this.redo(); }
         });
 
+        // Global Drop / Dragover prevention
+        window.addEventListener('drop', (e) => e.preventDefault());
+        window.addEventListener('dragover', (e) => e.preventDefault());
+
         // Paste support
         document.addEventListener('paste', (e) => {
             if (e.clipboardData && e.clipboardData.items) {
@@ -1402,6 +1469,13 @@ class App {
             e.stopPropagation(); // Keep menu open? Or close. Let's close.
             this.state.zoomSnap = !this.state.zoomSnap;
             this.ui.els.checkZoomSnap.innerText = this.state.zoomSnap ? '✓' : '';
+        });
+
+        this.ui.els.menuScanlines.addEventListener('click', (e) => {
+            e.stopPropagation();
+            this.state.showScanlines = !this.state.showScanlines;
+            this.updateControlsFromState();
+            this.saveHistory();
         });
 
         document.querySelectorAll('.scale-opt').forEach(el => {
@@ -1508,9 +1582,12 @@ class App {
         vp.addEventListener('dragleave', (e) => {
             e.preventDefault();
             dragCounter--;
+            // Fix flicker: only hide if we left the viewport entirely, not entered a child
             if (dragCounter <= 0) {
-                overlay.classList.add('hidden');
-                dragCounter = 0;
+                 if (e.relatedTarget && !vp.contains(e.relatedTarget)) {
+                    overlay.classList.add('hidden');
+                    dragCounter = 0;
+                 } else if (dragCounter < 0) dragCounter = 0; // Reset if invalid
             }
         });
         vp.addEventListener('dragover', (e) => { e.preventDefault(); });
@@ -1530,6 +1607,24 @@ class App {
         btnCompare.addEventListener('mouseleave', showProcessed);
         btnCompare.addEventListener('touchstart', (e) => { e.preventDefault(); showOriginal(); });
         btnCompare.addEventListener('touchend', (e) => { e.preventDefault(); showProcessed(); });
+
+        this.ui.els.btnZoomOut.addEventListener('click', () => {
+             const step = this.state.zoomSnap ? 1 : 0.1;
+             let newZoom = this.state.zoom - step;
+             if (this.state.zoomSnap) newZoom = Math.round(newZoom);
+             this.state.zoom = Math.max(0.1, newZoom);
+             this.updateTransform();
+             this.updateZoomStatus();
+        });
+
+        this.ui.els.btnZoomIn.addEventListener('click', () => {
+             const step = this.state.zoomSnap ? 1 : 0.1;
+             let newZoom = this.state.zoom + step;
+             if (this.state.zoomSnap) newZoom = Math.round(newZoom);
+             this.state.zoom = Math.min(50, newZoom);
+             this.updateTransform();
+             this.updateZoomStatus();
+        });
 
         this.setupViewportInteraction();
         this.updateUIState();
