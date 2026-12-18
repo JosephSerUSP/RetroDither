@@ -1,0 +1,19 @@
+{
+ "_doc": "Example recipe (synthetic, not a real pack line). A small monster on 2x2 tiles of 24 px, MEMORIA Ooze scale. Palette index 0 is the RM2K3 transparent colour. Fields the prototype does not implement are rejected; see docs/pixel-pipeline-plan.md for the full format.",
+ "recipe_version": 1,
+ "name": "example-small-monster",
+ "target": {"tile_px": 24, "tiles": [2, 2], "anchor": "bottom-center", "margin_px": 1},
+ "scale": {"mode": "fit_set_bbox"},
+ "alpha_threshold": 128,
+ "palette": {
+  "transparent_index": 0,
+  "colors": ["#FF00FF",
+             "#14101C", "#3A2E4A", "#6B5A82", "#A897C0",
+             "#2E5A2A", "#4F8A3C", "#8CC062", "#D2EE9E",
+             "#5A1E24", "#9A3A34", "#D86A4A", "#F4B07A",
+             "#1E3A6A", "#3A6AB0", "#78A8E0", "#F2F0E6"]
+ },
+ "color_distance": "redmean",
+ "dither": {"algorithms": [{"type": "bayer4", "weight": 0.7}, {"type": "bayer2", "weight": 0.3}], "amount": 0.5},
+ "passes": ["palette_dither"]
+}
